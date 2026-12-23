@@ -1,4 +1,4 @@
-<!-- DEMO_VIDEO -->
+https://github.com/user-attachments/assets/9e6cf2f9-7212-4d00-bac0-5e3e3447e881
 
 # Asset Guard
 
