@@ -1,0 +1,38 @@
+name: CI
+
+on:
+  push:
+  pull_request:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  check:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v5
+      - uses: actions/setup-node@v5
+        with:
+          node-version: 24
+          cache: npm
+      - uses: stellar/stellar-cli@v30.0.1
+      # Installs the toolchain, components and target from rust-toolchain.toml.
+      - run: rustup toolchain install
+      - run: npm ci
+      # fmt, clippy, contract build, Rust and JS tests, WASM tests, web build.
+      - run: npm run check
+
+  # Manual: testnet can be reset or slow, so it never blocks a push.
+  testnet:
+    if: github.event_name == 'workflow_dispatch'
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v5
+      - uses: actions/setup-node@v5
+        with:
+          node-version: 24
+          cache: npm
+      - run: npm ci
+      - run: npm run verify

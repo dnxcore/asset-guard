@@ -1,0 +1,70 @@
+{
+  "network": "Test SDF Network ; September 2015",
+  "deployedAt": "2026-12-23T19:21:50.071Z",
+  "asset": {
+    "code": "USDC",
+    "issuer": "GBBD47IF6LWK7P7MDEVSCWR7DPUWV3NY3DTQEVFL4NAT4AQH3ZLLFLA5",
+    "contract": "CBIELTK6YBZJU5UP2WWQEUCYKLPU6AUNZ2BQ4WWFEIE3USCIHMXQDAMA"
+  },
+  "lookalike": {
+    "code": "USDC",
+    "issuer": "GC4ZOJOV3KSKD2MBZUUP3NXRNY4Q2YFJWLQRM4MWV2KQMAXJFDJWJHCB",
+    "contract": "CCGPAKDMXV2OPCXHPTCS4WAQV5F7GUU3UUKCIIABALKMOMGVAUVGMRIL"
+  },
+  "contracts": {
+    "guard": {
+      "id": "CBDCZNQSLGGGZ5WLGH734BKSMKJIJBMTBUBIFDSRW7OY3X4ZVEJBXAU6",
+      "tx": "d3a64aa3d1517909d43ee6e490e375679c0e8153f04c1b949416c3a2f5dd8f96",
+      "wasmHash": "03f5273f03c94111c3d6bd1aa8386a37bec862407031d59804a7d19b03289e6a",
+      "allowedFlags": 2
+    },
+    "strictGuard": {
+      "id": "CCCVUOKLL3MF3OV2FNTSU5T2Z3QEYGHJT4U3ATNXYL4DAYAKFHQIYWCN",
+      "tx": "3f62fac180f197c1dfbcc8bb61a52f9d415397bae09315ddb2403afcd1e8f77b",
+      "wasmHash": "03f5273f03c94111c3d6bd1aa8386a37bec862407031d59804a7d19b03289e6a",
+      "allowedFlags": 0
+    },
+    "receiver": {
+      "id": "CAJYUJSIKME2RZXIFNMQC73KS7FXP76BKBEQ4DF4BZVOPGWCSLRUVUBT",
+      "tx": "4a90ef86cabb237e46b9218dac08279f0f0ed7567dc1f4ed2c8a257d9c738524",
+      "wasmHash": "328e5da62b99b953574ba82510370a471696bb34b0bb08f7301a408ccec0345c"
+    },
+    "verifier": {
+      "id": "CAZKZVN6FDQPZXY535PDK4DHBBD3VDYEH4F2V7Q3FV7E7DFJP5OADPFG",
+      "tx": "b5e9f0c8098cf397afdf8e95c6adeb9d58878d51d762b09d0ab12ec3d2926dbf",
+      "wasmHash": "31b295932081fffba1eef335f54acb34584c7ac6f9a19aed3470c885e9b3cae8"
+    }
+  },
+  "attester": "e7651f4fd15d1da65bd3493d10cd4ab79a44b63aea3093d435f1713139c149ed",
+  "depositor": "GDCHKRO26L5GYQXB2KZVVQS6OEDKEIM436YTU7RANJSIT2DLSJBBBGVP",
+  "transactions": {
+    "buyUsdc": {
+      "hash": "5558d79875709f8c363cd0f41a236a2c304691d1a0ccb89cc9210c2acee482ce",
+      "successful": true
+    },
+    "deposit": {
+      "hash": "26d4119f14e7aa6e508fed925a7c98f515bc2a3c67e806df5222f59a27468a74",
+      "successful": true,
+      "amount": "5"
+    },
+    "withdraw": {
+      "hash": "4aa8b57aa445be93eae1cdc04256a2440136859c924deee71f90b933d294c362",
+      "successful": true,
+      "amount": "1"
+    },
+    "refusedLookalike": {
+      "hash": "5bf64d2d76bdfcb0b67a24492c9fea562f5eaf90c00502d99e15a1c5ef4c959b",
+      "successful": false,
+      "error": "WrongIssuer"
+    },
+    "refusedStrictPolicy": {
+      "hash": "97e23ba773ad4eace59e2e7891e972c1ee032950d175568030f6e9fbed72ec8b",
+      "successful": false,
+      "error": "RiskyAsset"
+    },
+    "rotateAttester": {
+      "hash": "9212ba915592d1bde69cfafa88e4b39cb5fa54647acfc8c89505fcff36e66985",
+      "successful": true
+    }
+  }
+}

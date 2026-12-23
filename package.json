@@ -1,0 +1,30 @@
+{
+  "name": "asset-guard",
+  "version": "0.2.0",
+  "private": true,
+  "type": "module",
+  "license": "MIT",
+  "engines": {
+    "node": ">=22.12"
+  },
+  "scripts": {
+    "build": "stellar contract build --locked",
+    "test": "cargo test --locked && node --test \"test/*.test.js\"",
+    "check": "cargo fmt --check && cargo clippy --locked --all-targets -- -D warnings && npm run build && npm test && cargo test --locked --test wasm -- --ignored && npm run web:build",
+    "demo": "npm run build && node scripts/deploy.js",
+    "redeploy": "npm run build && node scripts/deploy.js --publish",
+    "verify": "node scripts/verify.js",
+    "attest": "node attester/cli.js",
+    "web": "vite web",
+    "web:build": "vite build web"
+  },
+  "dependencies": {
+    "@stellar/stellar-sdk": "17.5.0"
+  },
+  "devDependencies": {
+    "vite": "8.4.5"
+  },
+  "overrides": {
+    "axios": "1.23.0"
+  }
+}

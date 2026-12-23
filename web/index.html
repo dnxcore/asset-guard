@@ -1,0 +1,64 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="color-scheme" content="light dark" />
+    <title>Asset Guard checker</title>
+    <link rel="stylesheet" href="./style.css" />
+    <link rel="icon" href="data:," />
+  </head>
+  <body>
+    <header>
+      <h1>Asset Guard checker</h1>
+      <span class="badge">Stellar Testnet</span>
+      <p>
+        Two assets can both be called <code>USDC</code>. Enter a code and issuer to see which
+        contract address that really is, and whether a deployed guard would accept it.
+      </p>
+    </header>
+
+    <main>
+      <form id="form">
+        <div class="examples">
+          <span>Try:</span>
+          <button type="button" data-example="real">Circle’s USDC</button>
+          <button type="button" data-example="fake">A look-alike USDC</button>
+          <button type="button" data-example="strict">Circle’s USDC, strict guard</button>
+        </div>
+        <label for="code">Asset code</label>
+        <input id="code" name="code" maxlength="12" autocomplete="off" spellcheck="false" required />
+        <label for="issuer">Issuer account</label>
+        <input id="issuer" name="issuer" maxlength="56" autocomplete="off" spellcheck="false" required />
+        <label for="guard">Guard contract</label>
+        <input id="guard" name="guard" maxlength="56" autocomplete="off" spellcheck="false" required />
+        <p class="hint">
+          Prefilled with the guard deployed from this repository. Paste your own to check its policy.
+        </p>
+        <button type="submit" id="submit">Check asset</button>
+      </form>
+
+      <section id="result" aria-live="polite" hidden>
+        <div id="verdict" class="verdict"></div>
+        <h2>Identity</h2>
+        <dl id="identity"></dl>
+        <h2>Live issuer flags</h2>
+        <div id="flags"></div>
+        <h2>What the deployed contract says</h2>
+        <p id="chain"></p>
+      </section>
+
+      <section>
+        <h2>Recorded on testnet</h2>
+        <p class="hint">Real transactions from this repository’s deployment.</p>
+        <ul id="evidence"></ul>
+      </section>
+    </main>
+
+    <footer>
+      The issuer match is derived from ledger data. The flag verdict mirrors the guard’s policy; on
+      chain, the guard takes flags from a signed attestation, because contracts cannot read them.
+    </footer>
+    <script type="module" src="./main.js"></script>
+  </body>
+</html>

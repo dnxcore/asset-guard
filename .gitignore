@@ -1,0 +1,14 @@
+target/
+test_snapshots/
+node_modules/
+web/dist/
+videos/
+*.mp4
+.env
+.env.*
+*.pem
+*.key
+keys/
+.stellar/
+.soroban/
+deployments/local*.json
