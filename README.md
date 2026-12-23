@@ -65,6 +65,9 @@ The two refusals are real failed transactions in the ledger, not simulations. Th
 that they failed; the error code is in the transaction's diagnostic events, which RPC servers keep
 for only a few days. `npm run verify` reads it while it is there.
 
+**Live page:** <https://dnxcore.github.io/asset-guard/> checks any code and issuer against the deployed
+guard, with nothing to install.
+
 ## Run it
 
 You need [Node](https://nodejs.org) 22.12 or newer. Checking the deployment and using the web page
@@ -195,7 +198,7 @@ can change. Calls extend the contracts' own lifetime, so a guard in use is not a
   can change after a deposit was accepted.
 - **Not covered:** solvency, reserves, the peg, per-trustline authorization, or whether the issuer
   is who it claims to be.
-- No hosted attester or web page. Unaudited. Testnet only.
+- No hosted attester: the live page only reads testnet. Unaudited. Testnet only.
 
 ## Compared with existing work
 
