@@ -4,6 +4,7 @@ node_modules/
 web/dist/
 videos/
 *.mp4
+!docs/asset-guard-demo.mp4
 .env
 .env.*
 *.pem
